@@ -1,0 +1,19 @@
+name: Gerar EXE
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install mediapipe==0.10.14 "numpy<2" opencv-python pyautogui pyinstaller
+      - run: pyinstaller --onefile --name MaoMouse --collect-all mediapipe hand_mouse.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MaoMouse-exe
+          path: dist/MaoMouse.exe
+          
